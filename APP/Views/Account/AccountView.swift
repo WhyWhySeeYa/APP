@@ -316,8 +316,3 @@ struct AccountView: View {
     }
 }
 
-#Preview {
-    AccountView()
-        .environmentObject(AppStore.this)
-        .environmentObject(ThemeManager.shared)
-}

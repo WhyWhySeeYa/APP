@@ -80,9 +80,3 @@ struct LanguageSettingsView: View {
 
 }
 
-#Preview {
-    NavigationView {
-        LanguageSettingsView()
-            .environmentObject(ThemeManager.shared)
-    }
-}

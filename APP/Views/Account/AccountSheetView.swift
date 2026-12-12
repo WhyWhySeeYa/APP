@@ -307,8 +307,3 @@ struct AccountSheetView: View {
     }
 }
 
-#Preview {
-    AccountSheetView()
-        .environmentObject(AppStore.this)
-        .environmentObject(ThemeManager.shared)
-}

@@ -6,7 +6,7 @@ struct TestFlightDownloadView: View {
     var showsNavigationStack: Bool = true
 
     @StateObject private var manager = TestFlightDownloadManager.shared
-    @State private var scrollTracker = ScrollVelocityTracker()
+    @StateObject private var scrollTracker = ScrollVelocityTracker()
     @Environment(\.dismiss) private var dismiss
     @EnvironmentObject private var themeManager: ThemeManager
 
@@ -297,7 +297,7 @@ struct TestFlightDownloadView: View {
                 }
             }
         }
-        .onChange(of: manager.requiresCode) { _, required in
+        .onChange(of: manager.requiresCode) { required in
             if required {
                 code = ""
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { focusTag = 2 }

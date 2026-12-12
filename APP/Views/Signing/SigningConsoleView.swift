@@ -148,7 +148,7 @@ struct SigningConsoleView: SwiftUI.View {
                     .font(.system(size: 20, weight: .heavy, design: .monospaced))
                     .foregroundStyle(LinearGradient(colors: [.cyan, .blue], startPoint: .top, endPoint: .bottom))
                     .contentTransition(.numericText())
-                    .animation(.snappy, value: percentText)
+                    .animation(.spring(response: 0.3, dampingFraction: 0.85), value: percentText)
                 Text("\( "sign_elapsed".localized ) \(elapsedText)")
                     .font(.system(size: 8, design: .monospaced))
                     .foregroundStyle(.secondary)
@@ -364,7 +364,7 @@ struct SigningConsoleView: SwiftUI.View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                 }
                 .textSelection(.enabled)
-                .onChange(of: session.lines.count) { _, _ in
+                .onChange(of: session.lines.count) { _ in
                     withAnimation(.easeOut(duration: 0.12)) {
                         proxy.scrollTo(bottomAnchor, anchor: .bottom)
                     }

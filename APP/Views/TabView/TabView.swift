@@ -130,12 +130,12 @@ struct TabbarView: View {
                 selectedTab = requested
             }
         }
-        .onChange(of: selectedTab) { _, newValue in
+        .onChange(of: selectedTab) { newValue in
             AnalyticsManager.shared.trackScreen(newValue.rawValue)
             SoundEffects.play(.tab)
             updateTabBarAppearance()
         }
-        .onChange(of: router.requested) { _, newValue in
+        .onChange(of: router.requested) { newValue in
             guard let newValue else { return }
             router.requested = nil
             withAnimation(.spring(response: 0.35, dampingFraction: 0.65)) {

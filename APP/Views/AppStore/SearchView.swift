@@ -1,5 +1,5 @@
-import Observation
 import SwiftUI
+import Combine
 import UIKit
 import QuartzCore
 import Nuke
@@ -223,18 +223,17 @@ struct FlowLayout: Layout {
     }
 }
 
-@Observable
-final class ScrollVelocityTracker {
-    @ObservationIgnored private var lastOffset: CGFloat = 0
-    @ObservationIgnored private var lastTime: CFTimeInterval = CACurrentMediaTime()
-    @ObservationIgnored private var lastFlip: CFTimeInterval = 0
-    @ObservationIgnored private var lastSettle: CFTimeInterval = 0
-    @ObservationIgnored private var sessionStart: CFTimeInterval = 0
-    @ObservationIgnored private var fastStreak = 0
-    @ObservationIgnored private var slowStreak = 0
-    private(set) var isFast = false
+final class ScrollVelocityTracker: ObservableObject {
+    private var lastOffset: CGFloat = 0
+    private var lastTime: CFTimeInterval = CACurrentMediaTime()
+    private var lastFlip: CFTimeInterval = 0
+    private var lastSettle: CFTimeInterval = 0
+    private var sessionStart: CFTimeInterval = 0
+    private var fastStreak = 0
+    private var slowStreak = 0
+    @Published private(set) var isFast = false
 
-    @ObservationIgnored private lazy var settleTimer: DispatchSourceTimer = {
+    private lazy var settleTimer: DispatchSourceTimer = {
         let timer = DispatchSource.makeTimerSource(queue: .main)
         timer.schedule(deadline: .distantFuture)
         timer.setEventHandler { [weak self] in
@@ -332,7 +331,7 @@ struct SearchView: SwiftUI.View {
     private let searchSuggestionsCache = LRUCache<String, [String]>(capacity: 50)
     @StateObject var vm = AppStore.this
     @State private var animateLogo = false
-    @State private var scrollTracker = ScrollVelocityTracker()
+    @StateObject private var scrollTracker = ScrollVelocityTracker()
 
     @State var showVersionPicker = false
     @State var selectedApp: iTunesSearchResult?

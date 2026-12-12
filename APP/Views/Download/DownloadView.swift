@@ -842,7 +842,7 @@ struct DownloadView: SwiftUI.View {
     @State private var safariURL: URL? = nil
     @State private var showThemeSelector = false
     @State private var showFloatingDecryptMenu = false
-    @State private var scrollTracker = ScrollVelocityTracker()
+    @StateObject private var scrollTracker = ScrollVelocityTracker()
     @State private var decryptedCount = 0
     @State private var activeSheet: DownloadSheet?
     @State private var pendingShare: URL?
@@ -1385,7 +1385,7 @@ struct DownloadView: SwiftUI.View {
             vm.syncDownloadStatus()
             SoundEffects.play(.refresh)
         }
-        .onChange(of: taskFocus.downloadID) { _, id in
+        .onChange(of: taskFocus.downloadID) { id in
             focusDownload(id, proxy: proxy)
         }
         .onAppear {
@@ -1643,7 +1643,7 @@ struct DownloadCardView: SwiftUI.View {
         .sheet(isPresented: $showConnectionsSheet) {
             connectionSheet
         }
-        .onChange(of: showConnectionsSheet) { _, presented in
+        .onChange(of: showConnectionsSheet) { presented in
             if !presented {
                 UnifiedDownloadManager.shared.saveDownloadTasks()
             }

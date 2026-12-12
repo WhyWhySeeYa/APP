@@ -19,7 +19,7 @@ struct SignView: SwiftUI.View {
     @StateObject private var session = SigningSession()
     @StateObject private var downloads = UnifiedDownloadManager.shared
     @ObservedObject private var historyStore = SigningHistoryStore.shared
-    @State private var scrollTracker = ScrollVelocityTracker()
+    @StateObject private var scrollTracker = ScrollVelocityTracker()
 
     @ObservedObject private var handoff = SigningHandoff.shared
     @State private var selectedIPA: SigningIPAInfo?
@@ -474,7 +474,7 @@ struct SignView: SwiftUI.View {
                 .strokeBorder(themeManager.subtleFill(0.06), lineWidth: 0.5)
         )
         .onAppear(perform: loadSelectedIPAIcon)
-        .onChange(of: selectedIPA?.url) { _, _ in loadSelectedIPAIcon() }
+        .onChange(of: selectedIPA?.url) { _ in loadSelectedIPAIcon() }
     }
 
     private func loadSelectedIPAIcon() {
@@ -563,7 +563,7 @@ struct SignView: SwiftUI.View {
                 }
             }
         }
-        .onChange(of: session.isActive) { _, active in
+        .onChange(of: session.isActive) { active in
             if active { isSigningConsoleCollapsed = false }
         }
     }
@@ -854,7 +854,7 @@ struct SignView: SwiftUI.View {
         .onChange(of: removeWatchApp) { 
             normalizeInjectionTargets()
         }
-        .onChange(of: session.outcome) { _, newValue in
+        .onChange(of: session.outcome) { newValue in
             guard newValue == .completed else { return }
             recordSigningResult()
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {

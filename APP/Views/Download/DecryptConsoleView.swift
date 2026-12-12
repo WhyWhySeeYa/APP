@@ -125,7 +125,7 @@ struct DecryptConsoleView: SwiftUI.View {
                     .font(.system(size: 20, weight: .heavy, design: .monospaced))
                     .foregroundStyle(LinearGradient(colors: [accentColor, .cyan], startPoint: .top, endPoint: .bottom))
                     .contentTransition(.numericText())
-                    .animation(.snappy, value: percentText)
+                    .animation(.spring(response: 0.3, dampingFraction: 0.85), value: percentText)
                 Text("\( "dc_stat_elapsed".localized ) \(elapsedText)")
                     .font(.system(size: 8, design: .monospaced))
                     .foregroundStyle(.secondary)
