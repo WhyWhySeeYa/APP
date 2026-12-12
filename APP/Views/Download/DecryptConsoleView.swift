@@ -355,7 +355,7 @@ struct DecryptConsoleView: SwiftUI.View {
                         }
                         .frame(height: 170)
                         .textSelection(.enabled)
-                        .onChange(of: log.lines.count) { 
+                        .onChange(of: log.lines.count) { _ in 
                             withAnimation(.easeOut(duration: 0.12)) {
                                 proxy.scrollTo(bottomAnchor, anchor: .bottom)
                             }

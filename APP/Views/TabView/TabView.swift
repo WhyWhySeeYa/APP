@@ -142,16 +142,16 @@ struct TabbarView: View {
                 selectedTab = newValue
             }
         }
-        .onChange(of: themeManager.accentColor) { 
+        .onChange(of: themeManager.accentColor) { _ in 
             updateTabBarAppearance()
         }
-        .onChange(of: tabBarStyleManager.currentStyle) { 
+        .onChange(of: tabBarStyleManager.currentStyle) { _ in 
             updateTabBarAppearance()
         }
-        .onChange(of: themeManager.useCustomBackground) { 
+        .onChange(of: themeManager.useCustomBackground) { _ in 
             updateTabBarAppearance()
         }
-        .onChange(of: themeManager.liquidGlassEnabled) { 
+        .onChange(of: themeManager.liquidGlassEnabled) { _ in 
             updateTabBarAppearance()
         }
     }

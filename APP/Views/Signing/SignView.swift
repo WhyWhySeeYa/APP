@@ -677,7 +677,7 @@ struct SignView: SwiftUI.View {
                 }
             }
             .onAppear { consumeSigningHandoff() }
-            .onChange(of: handoff.pendingIPA) { consumeSigningHandoff() }
+            .onChange(of: handoff.pendingIPA) { _ in consumeSigningHandoff() }
             .sheet(isPresented: $showIPAImporter) {
                 DocumentPicker(types: [.item]) { urls in
                     showIPAImporter = false
@@ -851,7 +851,7 @@ struct SignView: SwiftUI.View {
                 }
             }
         }
-        .onChange(of: removeWatchApp) { 
+        .onChange(of: removeWatchApp) { _ in 
             normalizeInjectionTargets()
         }
         .onChange(of: session.outcome) { newValue in
@@ -861,7 +861,7 @@ struct SignView: SwiftUI.View {
                 attemptAutoInstall()
             }
         }
-        .onChange(of: profile?.id) { 
+        .onChange(of: profile?.id) { _ in 
             resetEntitlementSelection()
             autofillDeviceUDIDIfNeeded()
         }

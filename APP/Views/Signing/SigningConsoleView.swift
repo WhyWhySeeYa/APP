@@ -88,7 +88,7 @@ struct SigningConsoleView: SwiftUI.View {
         .contentShape(RoundedRectangle(cornerRadius: AppCorner.r(16), style: .continuous))
         .onTapGesture { }
         .onAppear { syncAnimations() }
-        .onChange(of: session.outcome) { syncAnimations() }
+        .onChange(of: session.outcome) { _ in syncAnimations() }
         .onDisappear { stopAnimations() }
     }
 
