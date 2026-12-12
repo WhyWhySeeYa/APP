@@ -81,7 +81,7 @@ struct SettingsView: View {
                     .modifier(ScrollOffsetReporter(tracker: scrollTracker, space: "settingsScroll"))
                 }
                 .scrollIndicators(.hidden)
-                .scrollBounceBehavior(.basedOnSize)
+                .scrollBounceBehaviorCompat()
                 .modifier(ScrollOffsetObserver(tracker: scrollTracker))
                 .coordinateSpace(name: "settingsScroll")
                     .glassScrollEdge()

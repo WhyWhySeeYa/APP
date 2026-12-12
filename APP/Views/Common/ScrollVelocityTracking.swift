@@ -52,9 +52,21 @@ struct ScrollOffsetObserver: ViewModifier {
 }
 
 struct FastScrollEnvironment: ViewModifier {
-    var tracker: ScrollVelocityTracker
+    @ObservedObject var tracker: ScrollVelocityTracker
 
     func body(content: Content) -> some View {
         content.environment(\.isFastScrolling, tracker.isFast)
+    }
+}
+
+
+extension View {
+    @ViewBuilder
+    func scrollBounceBehaviorCompat() -> some View {
+        if #available(iOS 16.4, *) {
+            self.scrollBounceBehavior(.basedOnSize)
+        } else {
+            self
+        }
     }
 }

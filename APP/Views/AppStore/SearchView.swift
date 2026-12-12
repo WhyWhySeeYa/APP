@@ -359,7 +359,7 @@ struct SearchView: SwiftUI.View {
                     }
                     .modifier(ScrollOffsetObserver(tracker: scrollTracker))
                     .scrollDismissesKeyboard(.immediately)
-                    .scrollBounceBehavior(.basedOnSize)
+                    .scrollBounceBehaviorCompat()
                     .coordinateSpace(name: "scroll")
                     .glassScrollEdge()
                     .refreshable {

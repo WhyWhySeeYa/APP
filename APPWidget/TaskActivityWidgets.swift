@@ -76,7 +76,7 @@ struct DecryptActivityWidget: Widget {
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: DecryptActivityAttributes.self) { context in
             Group {
-                if context.isStale {
+                if #available(iOS 16.2, *), context.isStale {
                     TaskStaleCard(title: context.state.title, caption: context.state.step)
                 } else {
                     DecryptLockCard(state: context.state)
@@ -89,7 +89,7 @@ struct DecryptActivityWidget: Widget {
             let keyEncoded = context.attributes.taskKey
                 .addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? ""
 
-            if context.isStale {
+            if #available(iOS 16.2, *), context.isStale {
                 return staleTaskIsland(title: state.title, phase: state.step, symbol: "lock.open", tab: "decrypt")
             }
 
@@ -169,7 +169,7 @@ struct InstallActivityWidget: Widget {
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: InstallActivityAttributes.self) { context in
             Group {
-                if context.isStale {
+                if #available(iOS 16.2, *), context.isStale {
                     TaskStaleCard(title: context.state.title, caption: context.state.step)
                 } else {
                     InstallLockCard(state: context.state)
@@ -180,7 +180,7 @@ struct InstallActivityWidget: Widget {
         } dynamicIsland: { context in
             let state = context.state
 
-            if context.isStale {
+            if #available(iOS 16.2, *), context.isStale {
                 return staleTaskIsland(title: state.title, phase: state.step, symbol: "shippingbox.fill", tab: "downloads")
             }
 
